@@ -97,17 +97,30 @@ These projects provide **production-grade execution environments** for AI agents
 
 ---
 
+### 8. [SandBase Harness](https://github.com/sandbaseai/sandbase-harness)
+- **Core Value**: Local-first, self-hosted runtime for durable agent sessions and governed MCP tool execution
+- **Key Features**:
+  - **Persistent Sessions**: Resumable sessions and event streams for long-running agent work
+  - **Tool Governance**: MCP toolsets, permission policies, approvals, credentials, artifacts, audit, and replay
+  - **Selectable Backends**: Local process, Docker, Kubernetes, and self-hosted worker execution paths
+  - **MCP Bridge**: Published stdio bridge for connecting compatible MCP clients to an operator-owned Harness API
+- **Language**: TypeScript / Node.js
+- **Best For**: Teams evaluating inspectable, self-hosted agent runtime control and deployment trade-offs
+- **Isolation Note**: Effective isolation and resource boundaries depend on the selected backend and deployment configuration; local process execution is not a universal host boundary
+
+---
+
 ### Runtime for Agent Applications: Key Capabilities Comparison
 
-| Feature | AgentScope Runtime | AgentVM | Forge OpenClaw | Agent-Sandbox | Agent-Kernel | OpenVitamin | Wassette |
-|---------|-------------------|---------|----------------|---------------|--------------|-------------|----------|
-| **Secure Sandboxing** | Kernel-level isolation | Process isolation | Container isolation | Kubernetes + container | Cloud provider isolation | Application-level | Wasmtime sandbox |
-| **MCP Support** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **Multi-Agent Orchestration** | ✓ | ✓ | ✓ | Basic | ✓ | ✓ | Basic |
-| **Persistent State** | ✓ | ✓ | ✓ | Basic | ✓ | ✓ | Basic |
-| **Scalable Deployment** | Local/K8s/Serverless | Local/Cloud | Local/Cloud | Cloud-native | Multi-cloud | Local/Cloud | Lightweight |
-| **Observability** | Full-stack | Advanced | Basic | Dashboard | Comprehensive | Built-in | Basic |
-| **Language** | Python | Python | Python/Go | Rust/Python | Python | Java | Rust |
+| Feature | AgentScope Runtime | AgentVM | Forge OpenClaw | Agent-Sandbox | Agent-Kernel | OpenVitamin | Wassette | SandBase Harness |
+|---------|-------------------|---------|----------------|---------------|--------------|-------------|----------|-----------------|
+| **Secure Sandboxing** | Kernel-level isolation | Process isolation | Container isolation | Kubernetes + container | Cloud provider isolation | Application-level | Wasmtime sandbox | Backend-dependent |
+| **MCP Support** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **Multi-Agent Orchestration** | ✓ | ✓ | ✓ | Basic | ✓ | ✓ | Basic | Runtime/session layer |
+| **Persistent State** | ✓ | ✓ | ✓ | Basic | ✓ | ✓ | Basic | ✓ |
+| **Scalable Deployment** | Local/K8s/Serverless | Local/Cloud | Local/Cloud | Cloud-native | Multi-cloud | Local/Cloud | Lightweight | Local/Docker/K8s/worker |
+| **Observability** | Full-stack | Advanced | Basic | Dashboard | Comprehensive | Built-in | Basic | Audit/replay |
+| **Language** | Python | Python | Python/Go | Rust/Python | Python | Java | Rust | TypeScript/Node.js |
 
 ---
 
